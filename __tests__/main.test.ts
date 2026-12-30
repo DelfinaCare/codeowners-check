@@ -858,7 +858,7 @@ describe('main.ts', () => {
       )
     })
 
-    it('does not post a status when the check fails', async () => {
+    it('does not post a success or failure status when code owner approval is missing', async () => {
       core.getInput.mockImplementation(
         withStatusCheck((name) => {
           if (name === 'github-token') return 'fake-token'
@@ -886,13 +886,13 @@ describe('main.ts', () => {
       expect(core.setFailed).toHaveBeenCalled()
       expect(createCommitStatus).toHaveBeenCalledWith(
         expect.objectContaining({
-          state: 'failure',
+          state: 'pending',
           context: STATUS_CHECK_NAME
         })
       )
     })
 
-    it('posts a failure status when CODEOWNERS check fails', async () => {
+    it('posts a pending status when code owner approval is missing', async () => {
       core.getInput.mockImplementation(
         withStatusCheck((name) => {
           if (name === 'github-token') return 'fake-token'
@@ -925,7 +925,7 @@ describe('main.ts', () => {
           owner: 'myorg',
           repo: 'myrepo',
           sha: 'deadbeef',
-          state: 'failure',
+          state: 'pending',
           context: STATUS_CHECK_NAME
         })
       )
