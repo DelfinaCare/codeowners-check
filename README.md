@@ -27,8 +27,6 @@ requests while counting the PR author as an eligible owner.
   check would otherwise have failed. This avoids spurious CI failures while a PR
   is still awaiting its first review. Most workflows already enforce at least
   one approval via branch protection, making this safe to leave enabled.
-  Approvals from bots, such as GitHub Copilot code review, are always ignored,
-  so a PR approved only by bots counts as having no approvals.
 - `status-check-name`: When set, the action posts a commit status with this name
   to the PR head SHA, except when exiting early because there are no approvals
   yet and `always-succeed-before-approval` is true. The status is `success` when

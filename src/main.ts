@@ -110,9 +110,7 @@ export async function run(): Promise<void> {
     // Build map of the latest meaningful review state per user, considering only
     // APPROVED and CHANGES_REQUESTED. States like COMMENTED or DISMISSED are
     // ignored so they cannot clobber a previously recorded APPROVED or
-    // CHANGES_REQUESTED review. Bot reviews are ignored too: GitHub Copilot can
-    // approve a PR before any person has looked at it, which would otherwise
-    // report a failure while the PR is still awaiting its first human review.
+    // CHANGES_REQUESTED review.
     const latestReviewByUser = new Map<string, string>()
     for await (const { data: reviews } of octokit.paginate.iterator(
       octokit.rest.pulls.listReviews,
@@ -121,7 +119,6 @@ export async function run(): Promise<void> {
       for (const review of reviews) {
         if (
           review.user?.login &&
-          review.user.type !== 'Bot' &&
           (review.state === 'APPROVED' || review.state === 'CHANGES_REQUESTED')
         ) {
           latestReviewByUser.set(review.user.login, review.state)
@@ -136,9 +133,7 @@ export async function run(): Promise<void> {
 
     if (approvers.size === 0) {
       if (alwaysSucceedBeforeApproval) {
-        core.info(
-          'No approvals found from non-bot users — skipping CODEOWNERS check.'
-        )
+        core.info('No approvals found — skipping CODEOWNERS check.')
         core.setOutput('files-missing-approver', JSON.stringify([]))
         return
       }

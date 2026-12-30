@@ -44,8 +44,7 @@ inputs:
       even if the CODEOWNERS check would otherwise have failed. This avoids
       spurious CI failures while a PR is still awaiting its first review. Most
       workflows already enforce at least one approval via branch protection,
-      making this safe to leave enabled. Approvals from bots are always ignored,
-      so a PR approved only by bots counts as having no approvals.
+      making this safe to leave enabled.
     required: false
     default: 'true'
   status-check-name:

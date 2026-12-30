@@ -689,43 +689,6 @@ describe('main.ts', () => {
       expect(createCommitStatus).not.toHaveBeenCalled()
     })
 
-    it('does not post a status check when only a bot has approved', async () => {
-      core.getInput.mockImplementation(
-        withStatusCheck((name) => {
-          if (name === 'github-token') return 'fake-token'
-          return ''
-        })
-      )
-
-      gh.getOctokit.mockReturnValue(
-        gh.buildMockOctokit({
-          listReviews: jest.fn<() => Promise<unknown>>().mockResolvedValue({
-            data: [
-              {
-                user: {
-                  login: 'copilot-pull-request-reviewer[bot]',
-                  type: 'Bot'
-                },
-                state: 'APPROVED'
-              }
-            ]
-          }),
-          listFiles: jest.fn<() => Promise<unknown>>().mockResolvedValue({
-            data: [{ filename: 'src/app.ts' }]
-          }),
-          getContent: jest.fn<() => Promise<unknown>>().mockResolvedValue({
-            data: '*.ts @frontend-dev\n'
-          }),
-          createCommitStatus
-        })
-      )
-
-      await run()
-
-      expect(core.setFailed).not.toHaveBeenCalled()
-      expect(createCommitStatus).not.toHaveBeenCalled()
-    })
-
     it('posts a success status when check passes', async () => {
       core.getInput.mockImplementation(
         withStatusCheck((name) => {
