@@ -42,7 +42,7 @@ async function setCommitStatus(
   repo: string,
   sha: string,
   statusCheckName: string,
-  state: 'success' | 'failure',
+  state: 'success' | 'failure' | 'pending',
   description: string
 ): Promise<void> {
   if (!statusCheckName.trim() || !octokit) return
@@ -351,14 +351,16 @@ export async function run(): Promise<void> {
       core.setFailed(
         `CODEOWNERS check failed. The following files need approval:\n${lines.join('\n')}`
       )
+      // Pending blocks merging as a required check just like a failure does, but
+      // doesn't tell authors that something in the PR is broken.
       await setCommitStatus(
         octokit,
         owner,
         repo,
         headSha,
         statusCheckName,
-        'failure',
-        'CODEOWNERS check failed'
+        'pending',
+        'Waiting for approval from code owners'
       )
     } else {
       core.setOutput('files-missing-approver', JSON.stringify([]))

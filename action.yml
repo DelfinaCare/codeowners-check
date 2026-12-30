@@ -50,11 +50,13 @@ inputs:
   status-check-name:
     description: >-
       When set, the action posts a commit status with this name to the PR head
-      SHA on every successful exit (except when exiting early because there are
-      no approvals yet and always-succeed-before-approval is true). Set this to
-      the same string you use as a required status check in your branch
-      protection rules so that the protection requirement is satisfied as soon
-      as the CODEOWNERS check passes.
+      SHA (except when exiting early because there are no approvals yet and
+      always-succeed-before-approval is true). The status is success when the
+      check passes, pending while code owner approval is missing, and failure
+      when the check itself could not run. Set this to the same string you use
+      as a required status check in your branch protection rules so that the
+      protection requirement is satisfied as soon as the CODEOWNERS check
+      passes.
     required: false
     default: ''
 

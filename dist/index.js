@@ -37446,7 +37446,9 @@ async function run() {
             const lines = failures.map(({ file, requiredOwners }) => `  ${file}: requires approval from ${requiredOwners.join(' or ')}`);
             setOutput('files-missing-approver', JSON.stringify(failures.map(({ file }) => file)));
             setFailed(`CODEOWNERS check failed. The following files need approval:\n${lines.join('\n')}`);
-            await setCommitStatus(octokit, owner, repo, headSha, statusCheckName, 'failure', 'CODEOWNERS check failed');
+            // Pending blocks merging as a required check just like a failure does, but
+            // doesn't tell authors that something in the PR is broken.
+            await setCommitStatus(octokit, owner, repo, headSha, statusCheckName, 'pending', 'Waiting for approval from code owners');
         }
         else {
             setOutput('files-missing-approver', JSON.stringify([]));
