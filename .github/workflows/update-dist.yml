@@ -51,6 +51,8 @@ jobs:
           add-paths: dist/**
           branch: automation/update-dist
           delete-branch: true
+          # The repository rules reject unsigned commits on every branch.
+          sign-commits: true
           commit-message: Regenerate transpiled JavaScript in dist/
           title: Regenerate transpiled JavaScript in dist/
           body: |
